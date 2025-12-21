@@ -4,18 +4,100 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
-  <script src="truncate.js" defer></script>
+  <script src="resize.js" defer></script>
   <style>
     body {
       margin: 0;
       width: 100vw;
     }
+
+    .truncate-from-right {
+      display: inline-grid;
+      grid-template-columns: minmax(1.6em, 1fr) auto;
+      grid-auto-flow: column;
+      width: fit-content;
+    }
+
+    .truncate-from-right > * {
+      display: inline;
+    }
+
+    .truncate-from-right > .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .truncate-from-left {
+      display: inline-grid;
+      grid-template-columns: auto minmax(1.6em, 1fr);
+      grid-auto-flow: column;
+      width: fit-content;
+    }
+
+    .truncate-from-left > .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      pointer-events: none;
+      direction: rtl;
+    }
+
+    .truncate-from-left > .truncate::after,
+    .truncate-from-left > .truncate::before {
+      content: 'i' / '';
+      visibility: hidden;
+      font-size: 1px;
+      letter-spacing: -1px;
+      line-height: 0;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .box {
+      position: relative;
+      border: 1px solid #ccc;
+      padding: 8px 16px 8px 8px;
+      background-color: #f9f9f9;
+      user-select: text;
+      min-width: 100px;
+    }
+
+    .handle {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 8px;
+      background-color: #007bff;
+      cursor: col-resize;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+
+    .handle:hover {
+      opacity: 1;
+    }
+
+    .handle.dragging {
+      opacity: 1;
+      background-color: #0056b3;
+    }
   </style>
 </head>
 <body>
-  <div style="padding: 0 8px;">
-    <my-truncate length="3">This Truncatable text is Hello, world!</my-truncate>
+  <h1>Truncate middle</h1>
+  <div style="padding: 8px;">
+    <h2>Truncate from right</h2>
+    <div data-resizable-box class="box" style="width: 300px;">
+      <p class="truncate-from-right"><span class="truncate">This truncatable text is Hello, wo</span><span>rld!</span></p>
+      <div data-resize-handle class="handle"></div>
+    </div>
+    <h2>Truncate from left</h2>
+    <div data-resizable-box class="box" style="width: 300px;">
+      <p class="truncate-from-left"><span>Thi</span><span class="truncate">s truncatable text is Hello, world!</span></p>
+      <div data-resize-handle class="handle"></div>
+    </div>
   </div>
-  <p>Check the console for output.</p>
 </body>
 </html>
